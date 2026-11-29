@@ -27,11 +27,24 @@ Herald supports separate profile routes, credentials, state and ledgers inside
 the shared gateway; that does not provide an OS/filesystem sandbox. Do not change
 a user's isolation setting or restart their gateway without authorization.
 
-Release 1.3.0 retains YAML compatibility and durable spawning-session
-ownership while completing the public `ctx.subagent_lifecycle` migration and
-removing private `tools.delegate_tool` imports for Hermes `v0.23.3+`. Core now
-owns provider-scoped credential resolution and rotation; see the explicit policy
-changes under `delegate_subagent`.
+### What changed in 1.3.0
+
+- **Public lifecycle & Hermes `v0.23.3+` migration:** retains YAML compatibility
+  and durable spawning-session ownership while completing the public
+  `ctx.subagent_lifecycle` migration and removing private `tools.delegate_tool`
+  imports. Core now owns provider-scoped credential resolution and rotation; see
+  the explicit policy changes under `delegate_subagent`.
+- **Multimodal image support:** `llm_call` and `llm_direct` accept local paths,
+  `data:image/...;base64,...` URLs, and public `https://` URLs via top-level
+  `images=[...]` or OpenAI-style `messages[].content` part arrays, with
+  magic-byte validation (PNG, JPEG, GIF, WebP), count/size limits, path/SSRF
+  guards, and base64 error redaction.
+- **Multi-route catalog discovery and unregistered model pass-through:**
+  `list_profile_models` surfaces `configured_providers`, `available_routes`, and
+  `multi_route_models` (via `/api/model/options` on remote targets when
+  available), and `dispatch_agent`, `dispatch_chat`, and `llm_call` allow
+  explicit `provider=` + `model=` pairs for authenticated providers including
+  unregistered/new/custom and OpenRouter `org/model` slugs.
 
 ## When to Use
 

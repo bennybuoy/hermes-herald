@@ -1501,12 +1501,6 @@ def stop_listener(run_id: str) -> bool:
         return _stop_listener_locked(run_id)
 
 
-def stop_all_listeners() -> None:
-    """Stop all active listeners. Called on shutdown."""
-    with _listeners_lock:
-        _listeners.clear()
-
-
 def get_profile_session_id(profile: str) -> Optional[str]:
     """Get the stored conversation session_id for a profile.
 

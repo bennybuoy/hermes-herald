@@ -105,7 +105,7 @@ DISPATCH_AGENT_SCHEMA: Dict[str, Any] = {
                 "type": "string",
                 "description": (
                     "Profile name from hermes_herald.profiles config "
-                    "(e.g. 'vincent', 'y10', 'qc-engagement')."
+                    "(e.g. 'researcher', 'reviewer', 'analyst')."
                 ),
             },
             "idempotency_key": {
@@ -353,7 +353,7 @@ DISPATCH_CHAT_SCHEMA: Dict[str, Any] = {
                 "type": "string",
                 "description": (
                     "Profile name from hermes_herald.profiles config "
-                    "(e.g. 'marie', 'ada', 'richard', 'rosalind')."
+                    "(e.g. 'tutor', 'researcher', 'reviewer', 'analyst')."
                 ),
             },
             "message": {
@@ -1803,11 +1803,6 @@ def _resolve_dispatch_model_and_provider(
         )
     requested_model = configured_model.strip() if isinstance(configured_model, str) else ""
     return requested_model, effective_provider, None
-
-
-def _entry_route_provider(entry: dict) -> str:
-    """Credential-free provider pin from a /v1/models row, if advertised."""
-    return model_catalog.entry_route_provider(entry)
 
 
 def _verify_run_model_route(

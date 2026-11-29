@@ -173,12 +173,6 @@ def describe_topology() -> dict:
     }
 
 
-def get_default_profile() -> Optional[str]:
-    """Return the configured default profile, if any."""
-    cfg = _load_config()
-    return cfg.get("default_profile")
-
-
 def _expand_storage_path(raw: Any) -> Path:
     """Expand a configured storage path within the active profile scope."""
     value = os.path.expanduser(str(raw))

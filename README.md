@@ -9,6 +9,8 @@
   <img src="https://img.shields.io/badge/tools-12-orange" alt="12 Tools">
 </p>
 
+*This is the Hermes Agent cross-profile multi-agent dispatch plugin (not `Mohit-Ak/herald-relay`, the voice relay project).*
+
 > **Your agents should not just talk to you. They should be able to talk to each other.**
 
 Hermes Herald turns one Hermes Agent into a **conductor of specialist agents and models**. It adds three capabilities that Hermes users otherwise have to wire together themselves:
@@ -31,6 +33,20 @@ These are independent. You can use Herald only for `llm_call`, only for model-se
 
 ## What changed in 1.3.0
 
+- **Multimodal image input for `llm_call` and `llm_direct`:** pass local image
+  files, `data:image/...;base64,...` URLs, or public `https://` URLs via
+  top-level `images=[...]` or OpenAI-style `messages[].content` part arrays on
+  `user` messages, with magic-byte verification (PNG, JPEG, GIF, WebP),
+  count/size limits (10 images, 10 MiB per image, 20 MiB total), path-traversal
+  and credential-file guards, SSRF blocking, and base64 error redaction.
+- **Multi-route model catalog discovery and unregistered model pass-through:**
+  `list_profile_models` now returns `configured_providers`, `available_routes`,
+  and `multi_route_models` (querying `/api/model/options` on remote targets when
+  supported) to disambiguate models shared across multiple providers.
+  `dispatch_agent`, `dispatch_chat`, and `llm_call` accept explicit
+  `provider=` + `model=` pairs for authenticated providers—including
+  unregistered, newly released, custom, or OpenRouter `org/model` slugs—while
+  bare unaliased models fail closed.
 - Local `delegate_subagent` launches in both `in_process` and `host` modes now
   use Hermes's public provider-aware `ctx.subagent_lifecycle` facade. All
   private `tools.delegate_tool` imports (`_build_child_agent`,
